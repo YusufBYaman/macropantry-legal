@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Deletion & Reset Guide · MacroPantry</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./lang.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-badge"></span><span>MacroPantry</span></a>
+      <nav class="nav-links">
+        <a href="./index.html"><span data-lang="tr">Merkez</span><span data-lang="en">Hub</span></a>
+        <a href="./privacy.html"><span data-lang="tr">Gizlilik</span><span data-lang="en">Privacy</span></a>
+        <a href="./terms.html"><span data-lang="tr">Koşullar (EULA)</span><span data-lang="en">Terms (EULA)</span></a>
+        <a href="./disclaimer.html"><span data-lang="tr">Tıbbi Uyarı & Kaynakça</span><span data-lang="en">Disclaimer & Citations</span></a>
+        <a class="active" href="./data-deletion.html"><span data-lang="tr">Veri Silme</span><span data-lang="en">Data Deletion</span></a>
+        <a href="./support.html"><span data-lang="tr">Destek</span><span data-lang="en">Support</span></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-set-lang="tr">TR</button>
+        <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+      </div>
+    </header>
+
+    <div data-lang="tr">
+      <section class="hero">
+        <span class="eyebrow">Veri Silme ve Kontrol Rehberi</span>
+        <h1>Tüm Verileri Sıfırlama ve İzinleri Kaldırma</h1>
+        <p class="meta">Son Güncelleme: 3 Aralık 2026 · Destek: <a href="mailto:helplako@gmail.com">helplako@gmail.com</a></p>
+      </section>
+
+      <div class="card">
+        <h2>1. Uygulama İçinden Tek Dokunuşla Kalıcı Veri Silme</h2>
+        <p>MacroPantry hesap kaydı tutmaz ve beslenme, kiler, antrenman ile gelişim fotoğraflarınızı yalnızca telefonunuzda saklar. Tüm verilerinizi anında silmek için:</p>
+        <ul>
+          <li>Uygulamada sağ üstteki profil simgesinden <strong>Ayarlar</strong> ekranını açın.</li>
+          <li><strong>Gizlilik ve Hukuk</strong> bölümündeki <strong>"Tüm Verilerimi Cihazdan Kalıcı Olarak Sil"</strong> butonuna dokunun ve onaylayın.</li>
+          <li>Bu işlem yerel SQLite veritabanınızdaki tüm öğünleri, kiler ürünlerini, fişleri, antrenmanları, cihazdaki gelişim fotoğraflarını ve iOS Keychain üzerindeki Hevy API anahtarını kalıcı olarak temizler; ayrıca anonim abonelik kimliğinizi sıfırlar.</li>
+          <li>Alternatif olarak MacroPantry uygulamasını iPhone’unuzdan sildiğinizde tüm yerel uygulama dizini iOS tarafından otomatik olarak kaldırılır.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Apple Sağlık İzinlerini ve Aboneliği Yönetme</h2>
+        <ul>
+          <li><strong>Apple HealthKit İzinlerini Kapatma:</strong> iPhone <strong>Ayarlar &gt; Sağlık &gt; Veri Erişimi ve Aygıtlar &gt; MacroPantry</strong> menüsünden tüm okuma/yazma izinlerini kapatabilirsiniz.</li>
+          <li><strong>Abonelik İptali:</strong> Uygulamayı veya yerel verileri silmek Apple aboneliğinizi otomatik iptal etmez. Aboneliği iptal etmek için <strong>iPhone Ayarlar &gt; [Adınız] &gt; Abonelikler &gt; MacroPantry</strong> yolunu izleyin.</li>
+          <li><strong>Anonim Abonelik Kaydı Silme Talebi:</strong> RevenueCat üzerindeki anonim abonelik kimliğinizin (<code>$RCAnonymousID</code>) silinmesini talep etmek için Ayarlar ekranında görünen anonim destek kimliğinizi <a href="mailto:helplako@gmail.com">helplako@gmail.com</a> adresine iletebilirsiniz; talebiniz en geç 7 iş günü içinde tamamlanır.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div data-lang="en">
+      <section class="hero">
+        <span class="eyebrow">Data Deletion & Privacy Control</span>
+        <h1>How to Permanently Delete Your Data</h1>
+        <p class="meta">Last Updated: December 3, 2026 · Support: <a href="mailto:helplako@gmail.com">helplako@gmail.com</a></p>
+      </section>
+
+      <div class="card">
+        <h2>1. Instant One-Tap In-App Data Wipe</h2>
+        <p>Because MacroPantry requires no user account and stores your nutrition, pantry, workout, and progress photo records locally on your iPhone, you have immediate full deletion control:</p>
+        <ul>
+          <li>Open <strong>Settings</strong> from the top-right profile button inside MacroPantry.</li>
+          <li>Scroll to <strong>Privacy &amp; Legal</strong> and tap <strong>"Permanently Delete All Data on Device"</strong>, then confirm.</li>
+          <li>This permanently erases all local SQLite tables (meals, pantry items, receipts, workouts, body profile), deletes all on-device progress photos, clears any Hevy API key from iOS Keychain, and resets your anonymous subscription identifier.</li>
+          <li>Uninstalling MacroPantry from iOS also removes the entire local application container immediately.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>2. Revoking Apple Health Access & Managing Subscriptions</h2>
+        <ul>
+          <li><strong>Apple HealthKit Permissions:</strong> Go to iPhone <strong>Settings &gt; Health &gt; Data Access &amp; Devices &gt; MacroPantry</strong> to revoke read/write access at any time.</li>
+          <li><strong>Canceling Your Subscription:</strong> Wiping local data or uninstalling the App does not cancel an active App Store subscription. Manage or cancel anytime at <strong>iPhone Settings &gt; [Your Name] &gt; Subscriptions &gt; MacroPantry</strong>.</li>
+          <li><strong>Anonymous Subscription Record Erasure:</strong> To request deletion of your anonymous RevenueCat record (<code>$RCAnonymousID</code>), email your anonymous App User ID shown in Settings to <a href="mailto:helplako@gmail.com">helplako@gmail.com</a>; requests are fulfilled within 7 business days.</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>© 2026 Yusuf Bera Yaman · MacroPantry - AI Fitness Coach</span>
+      <span><a href="mailto:helplako@gmail.com">helplako@gmail.com</a></span>
+    </footer>
+  </div>
+</body>
+</html>
