@@ -34,11 +34,11 @@
 
       <div class="card">
         <h2>1. Uygulama İçinden Tek Dokunuşla Kalıcı Veri Silme</h2>
-        <p>MacroPantry hesap kaydı tutmaz ve beslenme, kiler, antrenman ile gelişim fotoğraflarınızı yalnızca telefonunuzda saklar. Tüm verilerinizi anında silmek için:</p>
+        <p>MacroPantry beslenme, kiler, antrenman ve gelişim fotoğraflarınızı yalnızca telefonunuzda saklar. Hem tüm yerel verilerinizi hem de (giriş yaptıysanız) Firebase Authentication hesabınızı anında kalıcı olarak silmek için:</p>
         <ul>
-          <li>Uygulamada sağ üstteki profil simgesinden <strong>Ayarlar</strong> ekranını açın.</li>
-          <li><strong>Gizlilik ve Hukuk</strong> bölümündeki <strong>"Tüm Verilerimi Cihazdan Kalıcı Olarak Sil"</strong> butonuna dokunun ve onaylayın.</li>
-          <li>Bu işlem yerel SQLite veritabanınızdaki tüm öğünleri, kiler ürünlerini, fişleri, antrenmanları, cihazdaki gelişim fotoğraflarını ve iOS Keychain üzerindeki Hevy API anahtarını kalıcı olarak temizler; ayrıca anonim abonelik kimliğinizi sıfırlar.</li>
+          <li>Uygulamada sağ üstteki simgeden <strong>Ayarlar</strong> ekranını açın.</li>
+          <li><strong>Gizlilik, Hukuk ve Veri Kontrolü</strong> bölümündeki <strong>"Tüm Verilerimi Cihazdan Kalıcı Olarak Sil"</strong> butonuna dokunun ve onaylayın.</li>
+          <li>Bu işlem yerel SQLite veritabanınızdaki tüm öğünleri, kiler ürünlerini, fişleri, antrenmanları, cihazdaki gelişim fotoğraflarını, iOS Keychain üzerindeki Hevy API anahtarını ve varsa Firebase hesabınızı kalıcı olarak siler; ayrıca abonelik oturumunuzu sıfırlar.</li>
           <li>Alternatif olarak MacroPantry uygulamasını iPhone’unuzdan sildiğinizde tüm yerel uygulama dizini iOS tarafından otomatik olarak kaldırılır.</li>
         </ul>
       </div>
@@ -62,11 +62,11 @@
 
       <div class="card">
         <h2>1. Instant One-Tap In-App Data Wipe</h2>
-        <p>Because MacroPantry requires no user account and stores your nutrition, pantry, workout, and progress photo records locally on your iPhone, you have immediate full deletion control:</p>
+        <p>MacroPantry stores your nutrition, pantry, workout, and progress photo records locally on your iPhone. To permanently delete both all on-device data and your optional Firebase Authentication account (if signed in) in one action:</p>
         <ul>
-          <li>Open <strong>Settings</strong> from the top-right profile button inside MacroPantry.</li>
-          <li>Scroll to <strong>Privacy &amp; Legal</strong> and tap <strong>"Permanently Delete All Data on Device"</strong>, then confirm.</li>
-          <li>This permanently erases all local SQLite tables (meals, pantry items, receipts, workouts, body profile), deletes all on-device progress photos, clears any Hevy API key from iOS Keychain, and resets your anonymous subscription identifier.</li>
+          <li>Open <strong>Settings</strong> inside MacroPantry.</li>
+          <li>Scroll to <strong>Privacy, Legal &amp; Data Control</strong> and tap <strong>"Permanently Delete All Data on Device"</strong>, then confirm.</li>
+          <li>This permanently deletes your Firebase Authentication account (if signed in), erases all local SQLite tables (meals, pantry items, receipts, workouts, body profile), deletes all on-device progress photos, clears any Hevy API key from iOS Keychain, and resets your subscription session.</li>
           <li>Uninstalling MacroPantry from iOS also removes the entire local application container immediately.</li>
         </ul>
       </div>

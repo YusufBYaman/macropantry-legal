@@ -40,7 +40,7 @@
 
       <div class="card">
         <h2>2. Yerel Öncelikli Mimari (Local-First) ve Sunucuda Kişisel Veri Tutmama İlkesi</h2>
-        <p>MacroPantry, "Yerel Öncelikli (Local-First)" mimariyle geliştirilmiştir. Uygulamayı kullanmak için üyelik hesabı oluşturmanız, ad-soyad, e-posta adresi, telefon numarası veya şifre paylaşmanız gerekmez.</p>
+        <p>MacroPantry, "Yerel Öncelikli (Local-First)" mimariyle geliştirilmiştir. Uygulamayı hesap açmadan misafir olarak kullanabilirsiniz; aboneliğinizi cihazlar arasında eşlemek isterseniz Google Firebase Authentication üzerinden e-posta ve şifre (ve isteğe bağlı ad) ile hesap oluşturabilirsiniz.</p>
         <p>Girdiğiniz vücut ölçüleri (boy, kilo, yaş, biyolojik cinsiyet), makro hedef kartları, günlük öğün ve su kayıtları, kiler stoğu, alışveriş listesi, market harcamaları ve antrenman geçmişiniz <strong>yalnızca kendi iPhone cihazınızdaki yerel SQLite veritabanında</strong> saklanır. Geliştiriciye ait herhangi bir merkezi bulut veritabanında kişisel beslenme, kiler veya sağlık profiliniz depolanmaz (cihaz düzeyindeki kendi Apple iCloud yedekleme ayarlarınız tamamen sizinle Apple arasındadır).</p>
       </div>
 
@@ -71,7 +71,8 @@
       <div class="card">
         <h2>6. Ödemeler, Abonelik Doğrulaması ve Diğer Entegrasyonlar</h2>
         <ul>
-          <li><strong>Apple StoreKit 2 ve RevenueCat:</strong> Tüm abonelik ödemeleri doğrudan Apple Inc. tarafından işlenir; kredi kartı veya banka bilgilerinize hiçbir zaman erişemeyiz. Abonelik yetki doğrulaması için <strong>RevenueCat, Inc.</strong> üzerinde ad veya e-posta değil, yalnızca rastgele üretilmiş anonim uygulama kimliği (<code>$RCAnonymousID</code>), abonelik durumu ve mağaza ülkesi/para birimi işlenir.</li>
+          <li><strong>Firebase Authentication (İsteğe Bağlı Hesap):</strong> Giriş yapmayı veya üye olmayı seçtiğinizde yalnızca oturum açma ve abonelik eşleştirme amacıyla e-posta adresiniz, isteğe bağlı adınız ve benzersiz kimliğiniz (UID) Google Firebase Authentication altyapısında saklanır; beslenme, kiler veya sağlık verileriniz buluta aktarılmaz.</li>
+          <li><strong>Apple StoreKit 2 ve RevenueCat:</strong> Tüm abonelik ödemeleri doğrudan Apple Inc. tarafından işlenir; kredi kartı veya banka bilgilerinize hiçbir zaman erişemeyiz. Abonelik yetki doğrulaması için <strong>RevenueCat, Inc.</strong> üzerinde anonim uygulama kimliği (<code>$RCAnonymousID</code> veya giriş yaptıysanız Firebase UID), abonelik durumu ve mağaza ülkesi/para birimi işlenir.</li>
           <li><strong>OpenFoodFacts:</strong> Ürün barkodu tarattığınızda besin tablosunu getirmek için <code>world.openfoodfacts.org</code> servisine yalnızca barkod rakamları gönderilir.</li>
           <li><strong>Hevy API:</strong> İsteğe bağlı Hevy entegrasyonunda kendi API anahtarınız cihazınızın şifreli iOS Keychain alanında saklanır ve antrenman verileriniz cihazınızdan doğrudan <code>api.hevyapp.com</code> adresine yapılan istekle çekilir.</li>
         </ul>
@@ -79,7 +80,7 @@
 
       <div class="card">
         <h2>7. Çocukların Gizliliği, Haklarınız ve Veri Silme (KVKK m.11 & GDPR)</h2>
-        <p>MacroPantry 16 yaşın altındaki çocuklara yönelik değildir. Uygulama içinden <strong>Ayarlar &gt; Gizlilik ve Hukuk</strong> menüsüne giderek yapay zekâ veri onayınızı istediğiniz an kapatabilir ve <strong>"Tüm Verilerimi Cihazdan Kalıcı Olarak Sil"</strong> butonuyla tüm yerel verilerinizi anında silebilirsiniz. Ayrıntılı adımlar için <a href="./data-deletion.html">Veri Silme Rehberi</a> sayfasını inceleyebilir veya <a href="mailto:helplako@gmail.com">helplako@gmail.com</a> adresinden bize ulaşabilirsiniz.</p>
+        <p>MacroPantry 16 yaşın altındaki çocuklara yönelik değildir. Uygulama içinden <strong>Ayarlar &gt; Gizlilik, Hukuk ve Veri Kontrolü</strong> menüsüne giderek yapay zekâ veri onayınızı istediğiniz an kapatabilir ve <strong>"Tüm Verilerimi Cihazdan Kalıcı Olarak Sil"</strong> butonuyla tüm yerel verilerinizle birlikte (varsa) Firebase Authentication hesabınızı da kalıcı olarak silebilirsiniz. Ayrıntılı adımlar için <a href="./data-deletion.html">Veri Silme Rehberi</a> sayfasını inceleyebilir veya <a href="mailto:helplako@gmail.com">helplako@gmail.com</a> adresinden bize ulaşabilirsiniz.</p>
       </div>
     </div>
 
@@ -98,7 +99,7 @@
 
       <div class="card">
         <h2>2. Local-First Architecture & Zero Personal Cloud Database</h2>
-        <p>MacroPantry is engineered around a strict <strong>Local-First</strong> model. You are never required to create an account or submit your name, email address, phone number, or password.</p>
+        <p>MacroPantry is engineered around a strict <strong>Local-First</strong> model. Account registration is completely optional; if you choose to sign up or sign in via Google Firebase Authentication (email and optional display name), it is used solely to link your subscription across devices.</p>
         <p>Your body measurements (height, weight, age, biological sex), macro target cards, daily meal and water logs, pantry stock, grocery lists, receipt totals, and workout history are stored <strong>exclusively inside the local SQLite database on your iPhone</strong>. We do not maintain any central cloud database containing your personal nutrition, pantry, or health profile (device-level Apple iCloud backups remain governed solely by your own Apple settings).</p>
       </div>
 
@@ -129,7 +130,8 @@
       <div class="card">
         <h2>6. Billing, Subscription Verification & Direct Integrations</h2>
         <ul>
-          <li><strong>Apple StoreKit 2 &amp; RevenueCat:</strong> All subscription payments are processed exclusively by Apple Inc.; we never access your payment card details. To verify MacroPantry Pro entitlements, <strong>RevenueCat, Inc.</strong> processes only a randomly generated anonymous identifier (<code>$RCAnonymousID</code>), subscription status, and storefront country/currency.</li>
+          <li><strong>Firebase Authentication (Optional Account):</strong> If you sign up or sign in, only your email address, optional display name, and Firebase UID are stored in Google Firebase Authentication to authenticate your session and link subscriptions; your meals, pantry, and health metrics stay strictly on device.</li>
+          <li><strong>Apple StoreKit 2 &amp; RevenueCat:</strong> All subscription payments are processed exclusively by Apple Inc.; we never access your payment card details. To verify MacroPantry Pro entitlements, <strong>RevenueCat, Inc.</strong> processes an anonymous identifier (<code>$RCAnonymousID</code>, or your Firebase UID when signed in), subscription status, and storefront country/currency.</li>
           <li><strong>OpenFoodFacts:</strong> Scanning a food barcode sends only the numeric barcode digits to <code>world.openfoodfacts.org</code> to look up public nutrition facts.</li>
           <li><strong>Hevy API:</strong> When optionally connected, your personal Hevy API key stays in encrypted iOS Keychain storage and workout sync calls go directly from your device to <code>api.hevyapp.com</code>.</li>
         </ul>
@@ -137,7 +139,7 @@
 
       <div class="card">
         <h2>7. Children’s Privacy, Your Rights & Instant Data Deletion</h2>
-        <p>MacroPantry is not directed to children under 16. Inside the App under <strong>Settings &gt; Privacy &amp; Legal</strong>, you may withdraw AI data consent at any time and erase all local data instantaneously via <strong>"Permanently Delete All Data on Device"</strong>. See our <a href="./data-deletion.html">Data Deletion Guide</a> or email <a href="mailto:helplako@gmail.com">helplako@gmail.com</a> for any GDPR/KVKK request.</p>
+        <p>MacroPantry is not directed to children under 16. Inside the App under <strong>Settings &gt; Privacy, Legal &amp; Data Control</strong>, you may withdraw AI data consent at any time and erase both your Firebase Authentication account (if signed in) and all local data instantaneously via <strong>"Permanently Delete All Data on Device"</strong>. See our <a href="./data-deletion.html">Data Deletion Guide</a> or email <a href="mailto:helplako@gmail.com">helplako@gmail.com</a> for any GDPR/KVKK request.</p>
       </div>
     </div>
 
